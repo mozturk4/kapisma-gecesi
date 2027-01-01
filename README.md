@@ -10,6 +10,8 @@ Arkadaş grubuyla telefondan oynanan online parti oyunları. Kurulum ve üyelik 
 - **Sayaç:** Rastgele hedef saniye gelince ilk dokunan kazanır, erken dokunan yanar.
 - **Şimşek:** 7 hızlı refleks, hafıza ve hesap yarışı.
 
+**Deneme modu:** Ana sayfadaki "Tek başına dene" ile oyunlar 5 botla tek telefonda denenebilir.
+
 ## Nasıl çalışır
 
 Oyunun tamamı `index.html` içinde. Oyunu kurucunun telefonu yönetir, bu yüzden kurucunun sayfası açık kalmalı. Telefonlar ücretsiz ve herkese açık MQTT aktarıcıları üzerinden haberleşir; gerçek ad yerine takma ad kullanın.
