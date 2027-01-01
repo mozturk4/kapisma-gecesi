@@ -123,8 +123,13 @@ textarea{display:block;width:100%;border:3px solid #ff7b54;border-radius:16px;ba
 /* sayaç */
 .rg{position:absolute;left:50%;top:46%;width:120vmin;height:120vmin;margin:-60vmin;border-radius:50%;border:3px solid #fff;opacity:0;animation:rg 6s linear infinite}.g1{animation-delay:-2s}.g2{animation-delay:-4s}@keyframes rg{from{transform:scale(.15);opacity:.22}to{transform:scale(1.5);opacity:0}}
 .hed{display:inline-block;background:#d6ff3a;color:#0b1030;border-radius:26px;padding:10px 34px 12px;margin-top:10px;box-shadow:0 8px 0 #0b1030}.hed b{display:block;font-size:82px;line-height:.95;font-weight:800;font-variant-numeric:tabular-nums}.hed small{display:block;font-size:17px;font-weight:700}
-.dsp{background:#0b1030;border-radius:22px;text-align:center;color:#d6ff3a;font-size:92px;line-height:1;font-weight:800;padding:16px 0 10px;font-variant-numeric:tabular-nums;border:4px solid #7f92ff}.dsp.blind{color:#ff6b7a;border-color:#ff6b7a}.dsp.blind span{display:inline-block;animation:hb 1.700s infinite}
-.stop{display:block;width:74vw;height:74vw;max-width:320px;max-height:320px;margin:26px auto 0;border-radius:50%!important;background:#ff3b4e;color:#fff;font-size:44px;font-weight:800;border:10px solid #0b1030;box-shadow:0 14px 0 #0b1030,inset 0 14px 0 rgba(255,255,255,.28)}.stop:active{transform:translateY(10px);box-shadow:0 4px 0 #0b1030}
+.rig{display:flex;flex-direction:column;align-items:center}
+.dev{width:100%;flex:none;background:#2b3040;border-radius:22px;padding:14px;box-shadow:0 7px 0 #0b1030,inset 0 3px 0 rgba(255,255,255,.18)}
+.lcd{display:flex;align-items:center;justify-content:center;background:#150607;border-radius:12px;padding:16px 10px;border:3px solid #0b0d16}.lcd svg{width:19%;max-width:74px;height:auto;margin:0 4px;transform:skewX(-5deg)}.lcd polygon{fill:#ff3b30;opacity:.09}.lcd polygon.on{opacity:1}
+.lcd i{display:block;width:12px;height:52px;margin:0 7px;background:radial-gradient(circle,#ff3b30 5px,transparent 6px) 0 0/12px 26px}
+.jack{flex:none;width:34px;height:20px;background:#8d95a8;border-radius:0 0 7px 7px;box-shadow:inset 0 -5px 0 #5c6478;margin-top:5px;position:relative;z-index:1}.jack.dn{border-radius:7px 7px 0 0;margin:0 0 -4px;box-shadow:inset 0 5px 0 #b6bdcc}
+.wire{flex:1 1 0;min-height:60px;width:100%;display:block;overflow:visible;margin:-2px 0}.wire path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.w1{stroke:#0b1030;stroke-width:16px}.w2{stroke:#ff3b4e;stroke-width:10px}.w3{stroke:#ff9aa3;stroke-width:2.5px}
+.stop{flex:none;display:block;width:58vw;height:58vw;max-width:250px;max-height:250px;margin:0 auto 14px;border-radius:50%!important;background:#ff3b4e;color:#fff;font-size:38px;font-weight:800;border:10px solid #2b3040;box-shadow:0 12px 0 #0b1030,inset 0 12px 0 rgba(255,255,255,.28)}.stop:active{transform:translateY(8px);box-shadow:0 4px 0 #0b1030}
 .my{border-radius:22px;padding:18px;margin-top:26px;font-size:20px}.my .num{font-size:66px}.my.ok{background:#fff;color:#0b1030}.my.bad{background:#ff3b4e;color:#fff}
 .tr{display:flex;align-items:center;background:#1a2fb0;border:3px solid transparent;border-radius:16px;padding:7px 12px 7px 8px;margin-top:8px}.tr .po{width:42px;margin-right:12px}.tr .n{flex:1;min-width:0}.tr .n b{display:block;font-size:19px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr small{display:block;font-size:14px;line-height:1.25}.tv{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:8px}.tp{width:66px;text-align:right;font-size:20px;line-height:1.1;font-weight:800;color:#d6ff3a}.tp small{color:#fff;font-weight:500}.tr.top{background:#fff;color:#0b1030;border-color:#d6ff3a}.tr.top .tp,.tr.top .tp small{color:#1a2fb0}.tr.no .tv{color:#ff9aa5;text-decoration:line-through}.tr.no .tp{color:#aab6ff}
 
@@ -145,7 +150,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /* ---------- Ayarlar ---------- */
 // Üç ücretsiz aktarıcıya aynı anda bağlanır; biri çökse bile oyun sürer.
 var BROKERS=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
-var ROOT='kapismagecesi/v6/',MAX=12,ABC='ABCDEFGHJKLMNPRSTUVYZ';
+var ROOT='kapismagecesi/v7/',MAX=12,ABC='ABCDEFGHJKLMNPRSTUVYZ';
 var LIG=[50,40,32,25,19,14,10,7,5,3,2,1],TUR=[10,8,6,5,4,3,2,1,1,1,1,1];
 var COL=['#ff5a3c','#ffc52e','#4cc9b0','#f49ac1','#7fb8ff','#b6e052','#c79bff','#ff9a3d','#e9e2d0','#5fd0ee','#ff7d8a','#c9a26b'];
 
@@ -211,151 +216,159 @@ window.addEventListener('online',wake);
 
 /* ================= SORULAR: "Aramızda kim …?" ================= */
 var QS=[
- "“yoldayım” yazarken hâlâ yorganın altındadır",
- "hesap gelince birden çok önemli bir telefon görüşmesi yapar",
- "“bir lokma alayım” deyip tabağın yarısını götürür",
- "“ben aç değilim” deyip herkesin patatesini bitirir",
- "gruba yazacağı dedikoduyu yanlışlıkla dedikodusu yapılan kişiye atar",
- "eski sevgilisini sahte hesaptan takip ederken yanlışlıkla hikâyesine kalp atar",
- "“bu son, valla içmiyorum artık” cümlesini haftada üç kez kurar",
- "sarhoş olunca herkese tek tek “seni çok seviyorum kardeşim” der",
- "gece ikide eski sevgilisine “uyudun mu” yazar",
- "terk edilince üç gün arabesk dinler, dördüncü gün yeni birine âşık olur",
- "ilk buluşmada hesabı bölüşmek için hesap makinesi açar",
- "flörtünü etkilemek için gitar çaldığını söyler, sonra gerçekten çalması gerekir",
- "iki kere mesajlaştığı kişiyle çocuklarının adını düşünür",
- "düğünde takı takmamak için sıranın sonundan kaybolur",
- "düğüne sırf yemek için gider, gelinin adını bilmez",
- "kendi düğününde halay başını kimseye bırakmaz",
- "cenazede gülme krizine girer",
- "anlamadığı şakaya herkesten çok güler",
- "bir yalanı unutmamak için not alır",
- "yakalanınca “şaka yapıyordum zaten” der",
- "borcunu unutur ama senin ona olan beş lirayı unutmaz",
- "“sonra atarım” dediği parayı torunlarına miras bırakır",
- "IBAN isteyince sohbetten düşer",
- "grup tatilini en çok isteyip son gün “param yok” der",
- "tatilde iki günde bütün parayı bitirip kalan günler bizden geçinir",
- "otelin şampuanını, terliğini, mümkünse havlusunu da eve götürür",
- "açık büfede üç tabakla masaya dönüp “biraz aldım” der",
- "spor salonuna bir kere gidip aynada kırk fotoğraf çeker",
- "diyete başladığını ilan edip akşamına dürümle yakalanır",
- "iki şınav çekip “kas yaptım mı” diye kolunu elletir",
- "telefonda patronuna öksürerek hasta numarası yapar, arkadan deniz sesi gelir",
- "iş görüşmesinde “en büyük kusurum mükemmeliyetçiliğim” der",
- "polis çevirince suçsuzken bile suçunu itiraf eder",
- "suç ortağımız olsa ilk beş dakikada hepimizi satar",
- "hırsız girse evi gezdirip çay koyar",
- "korku evinde arkadaşını canavarın önüne iter",
- "ayı görse bizi bırakıp ilk kaçan olur",
- "zombi olsa bile bizi beğenmeyip ısırmaz",
- "hayalet görse “abi bir fotoğraf çekilelim mi” der",
- "bilmediği konuda on dakika konuşup herkesi ikna eder",
- "falda çıkan “üç vakte kadar” için gerçekten takvim tutar",
- "burcu yüzünden birini hayatından çıkarır",
- "bir video izleyip kendine doktor teşhisi koyar",
- "bir podcast dinleyip bir hafta boyunca hepimize hayat koçluğu yapar",
- "kripto tavsiyesi verip ilk batan olur",
- "“bu işte çok para var” diye bizi saadet zincirine sokar",
- "oyunda kaybedince “zaten ciddiye almıyordum” der",
- "okeyde taş çalarken yakalanıp küser",
- "halı sahada pas vermeyip kaçırdığı gol için bizi suçlar",
- "karaokede şarkının sadece nakaratını bilir ama mikrofonu bırakmaz",
- "duşta konser verir, komşular tek tek parçaları ezberlemiştir",
- "storysini kimlerin izlediğini dedektif gibi inceler",
- "paylaştığı fotoğraf az beğeni alınca siler, “hesabım çalındı” der",
- "kırk fotoğraf çektirip “hepsinde çirkin çıkmışım” der",
- "toplu fotoğrafta sadece kendi güzel çıktı diye onu paylaşır",
- "aynanın önünden geçerken kendine göz kırpar",
- "bir haftalık saç kesimi için hâlâ şapka takar",
- "üç gündür aynı tişörtü giyip “bu yeni” der",
- "çorabını koklayıp “bir gün daha idare eder” der",
- "asansörde gaz kaçırıp herkesten önce “bu ne ya” der",
- "misafirlikte tuvaleti tıkayıp hiçbir şey olmamış gibi oturur",
- "banyoda telefonla bir saat kalıp “iki dakikaya çıkıyorum” der",
- "kavga çıkınca “tutmayın beni” der, kimse tutmayınca telaşlanır",
- "trafikte küfrettiği kişi tanıdık çıkınca el sallar",
- "park yerine üçüncü denemede girip alkış bekler",
- "kaybolduğunu kabul etmeyip “ben burayı biliyorum” diye bizi dağa çıkarır",
- "yurt dışında yabancıya bağırarak Türkçe konuşunca anlaşılacağını sanır",
- "sesli mesaja “kısa keseceğim” diye başlayıp yedi dakika atar",
- "mesajı görüp üç gün sonra “yeni gördüm” yazar",
- "“bir şey diyeceğim ama kızma” deyip tam kızılacak şeyi söyler",
- "sırrı “sakın kimseye söyleme” diyerek bütün gruba tek tek anlatır",
- "sürpriz doğum gününde sürprizi doğum günü sahibine sorar",
- "hediye olarak kendisine gelen hediyeyi sana geri verir",
- "kedisine bizden daha çok saygı gösterir",
- "annesi arayınca sesi bir anda melek gibi olur",
- "annesi laf edince otuz yaşında da olsa odasına küser",
- "evlenince “eşim izin vermiyor” bahanesini ilk günden kullanır",
- "ünlü olsa hepimizi “eski mahalleden tanıdıklar” diye anlatır",
- "zengin olsa bize hâlâ borcunu ödemez",
- "biyografisini yazsa hepimizi kötü karakter yapar",
- "bu sorulara kızıp yine de en çok kendisi güler"
+ "haksız olduğunu bilse bile sonuna kadar inat eder",
+ "küstüğünü belli eder ama sorunca “yok bir şey” der",
+ "kin tutar ve tarihini de hatırlar",
+ "özür dilemek yerine çay getirip konuyu kapatır",
+ "kavgayı o başlatıp mağdur rolüne girer",
+ "herkese akıl verir, kendi hayatı darmadağındır",
+ "dışarıdan çok güçlü durur ama reklamda bile ağlar",
+ "kıskandığını inkâr eder ama yüzünden okunur",
+ "sevgilisi olunca arkadaşlarını unutur",
+ "aşık olunca karakterini tamamen değiştirir",
+ "hep yanlış kişiye âşık olur",
+ "ilişkide telefonu gizlice karıştırır",
+ "ayrıldığı kişiyi yıllar sonra bile takip eder",
+ "duygularını şakaya vurarak anlatır",
+ "“umurumda değil” der ama üç gün düşünür",
+ "birinin attığı noktadan bin anlam çıkarır",
+ "bir mesajı atmadan önce on kişiye okutur",
+ "hayır diyemediği için istemediği her yere gider",
+ "herkesi memnun etmeye çalışırken kendini unutur",
+ "ilgi azalınca hemen olay çıkarır",
+ "her ortamda ilgi odağı olmak ister",
+ "iltifat duyunca ne yapacağını şaşırır",
+ "kendini övmeden cümle bitiremez",
+ "yenilgiyi asla kabul etmez",
+ "oyunu kazanmak için en yakın arkadaşını harcar",
+ "kazanınca bir hafta boyunca başımıza kakar",
+ "parayı görünce değişir",
+ "bir kuruşun hesabını yapar ama “ben cimri değilim” der",
+ "herkese ısmarlayıp ay sonunu makarnayla geçirir",
+ "borç isterken melek, öderken kayıp olur",
+ "dedikoduyu sevmediğini söyleyip en çok o anlatır",
+ "sır saklayamadığını baştan itiraf etmez",
+ "yalanı öyle güzel söyler ki kendisi de inanır",
+ "yalan söyleyince anında yüzü kızarır",
+ "arkandan değil yüzüne konuşur, keşke konuşmasa",
+ "lafı dolandırır, asıl derdini yarım saat sonra söyler",
+ "en kötü haberi en yanlış anda verir",
+ "en ciddi ortamda gülme krizine girer",
+ "bir grubun lideri olur ama istemiyormuş gibi yapar",
+ "plan yapılmasını ister ama kendisi asla yapmaz",
+ "plansız bir şey olunca paniğe kapılır",
+ "son dakikada vazgeçip bahane üretir",
+ "her işi son geceye bırakıp yine de başarır",
+ "işe hevesle başlayıp yarım bırakır",
+ "mükemmel olmayacaksa hiç başlamaz",
+ "risk almayı sever, sonra bizi arar",
+ "macera arar ama konforlu otel de ister",
+ "gece başka, gündüz bambaşka biridir",
+ "evden çıkmamak için her türlü bahaneyi bulur",
+ "kalabalıkta neşeli, eve dönünce tükenmiştir",
+ "bir ortama girince herkesi süzüp not verir",
+ "ilk izlenimle insanı hayat boyu yargılar",
+ "herkese hemen güvenip sonra hayal kırıklığı yaşar",
+ "kimseye güvenmez, bize bile",
+ "gizemli görünmek için susar ama aslında dinlemiyordur",
+ "karşısındaki konuşurken sadece kendi sırasını bekler",
+ "herkesin terapistidir ama kendisi hiç anlatmaz",
+ "kendi derdini anlatırken seninkini unutur",
+ "sorunu çözmek yerine ortadan kaybolur",
+ "ters bir şey olunca ilk başkasını suçlar",
+ "suçu olmasa bile üstüne alınır",
+ "otoriteyle mutlaka takışır",
+ "kuralı önce sorgular, sonra yine bozar",
+ "kuralı bozana kuraldan çok kızar",
+ "kontrolü başkasına bırakınca huzursuz olur",
+ "evinde bir eşyanın yeri değişse fark eder",
+ "dağınıklığına “ben yerini biliyorum” der",
+ "eleştiriyi kaldırıyormuş gibi yapıp gece onu düşünür",
+ "her eleştiriyi kişisel alır",
+ "trip atmanın kitabını yazar",
+ "barışmak ister ama ilk adımı karşıdan bekler",
+ "beş yıl önceki olayı bugünkü kavgaya getirir",
+ "zor günde sessizce yanında durur",
+ "başı derde girince ilk aranacak kişidir",
+ "başı derde girince bizi de yanında götürür",
+ "yaşlanınca herkese karışan komşu olur",
+ "yaşlanınca da hiç büyümemiş olur",
+ "ünlü olsa ilk değişen o olur",
+ "bir gün her şeyi bırakıp başka bir hayat kurar",
+ "göründüğünden çok daha romantiktir",
+ "göründüğünden çok daha tehlikelidir",
+ "içten içe hepimizi yönettiğini düşünür",
+ "bu soruda kendisinin seçileceğini biliyordur"
 ];
 function qt(i){return'Aramızda kim '+(QS[i]||QS[0])+'?'}
 /* Lafı Gediğine: boşluk doldurma cümleleri */
 var PS=[
- "Mezar taşıma şunu yazın: ____",
- "WhatsApp grubumuzun yeni adı: ____",
- "Uzaylılar gelse onlara ilk sözüm: ____",
- "Hayatımın filmi çekilse adı: ____",
- "Otobüste yanıma oturan dedeye söylenmeyecek tek cümle: ____",
- "İlk buluşmada ortamı en hızlı buz kestiren laf: ____",
- "Kimsenin almayacağı parfümün adı: ____",
- "Bizim gruptan bir futbol takımı çıksa adı: ____",
- "Annemin beni hâlâ affetmediği olay: ____",
- "Polise verilebilecek en kötü bahane: ____",
- "Cumhurbaşkanı olsam ilk yasam: ____",
- "Düğünde gelinin mikrofonu alıp söylediği şok cümle: ____",
- "Falcının fincana bakıp sustuğu an gördüğü şey: ____",
- "Buzdolabının arkasından çıkan gizemli şey: ____",
- "Patronuma yanlışlıkla attığım mesaj: ____",
- "İşe geç kalmanın en inandırıcı bahanesi: ____",
- "Türk usulü süper kahramanın gücü: ____",
- "Süper kahraman olsam zayıf noktam: ____",
- "Issız adaya götüreceğim en gereksiz şey: ____",
- "Cehennemin bekleme salonunda çalan şarkının adı: ____",
- "Cennetin kapısında sorulan sürpriz soru: ____",
- "Dedemin gençken yaptığını sonradan öğrendiğimiz iş: ____",
- "Yeni açılan dürümcünün iddialı sloganı: ____",
- "Dünyanın en kötü restoranının adı: ____",
- "Menüde görünce kalkıp gideceğim yemek: ____",
- "Kayınvalideye alınacak en yanlış hediye: ____",
- "Doğum günümde gelmesin dediğim hediye: ____",
- "Bu grupta asla konuşulmaması gereken konu: ____",
- "Bizi anlatan tek cümlelik atasözü: ____",
- "Yeni atasözü: Sakla samanı, ____",
- "Yeni atasözü: Damlaya damlaya ____",
- "Yeni atasözü: Komşunun tavuğu komşuya ____",
- "Aşk ____ gibidir",
- "Kankalık demek ____ demektir",
- "Bir insanın yalan söylediğini şuradan anlarım: ____",
- "Telefonumu çalan hırsızın galeride göreceği ilk şey: ____",
- "Arama geçmişimde bulunsa utanacağım cümle: ____",
- "Komşunun duvardan duyduğu en garip ses: ____",
- "Terapistimin defterine aldığı not: ____",
- "Kedim konuşabilse bana ilk diyeceği: ____",
- "Aynadaki yansımam konuşsa ilk lafı: ____",
- "Zombiler bizi yemekten neden vazgeçti: ____",
- "Ünlü olunca skandalım: ____",
- "Magazin manşeti: “Bizim grup yine ____”",
- "Pilotun anonsta asla dememesi gereken şey: ____",
- "Doktorun ameliyat öncesi duymak istemediğim cümlesi: ____",
- "Berberin “hallederiz abi” dedikten sonraki eseri: ____",
- "Spor salonunda en çok çalıştırdığım kas: ____",
- "Yeni yıl kararım, ama gerçek olanı: ____",
- "Karnemde öğretmenin yazdığı not: ____",
- "Müdürün odasına çağrılma sebebim: ____",
- "Zaman makinesiyle geçmişe gidip kendime diyeceğim: ____",
- "Torunlarıma anlatacağım kahramanlık hikâyem: ____",
- "Hapse girsem suçum: ____",
- "Koğuşta bana takılacak lakap: ____",
- "Beni bir kelimeyle anlatan etiket: ____",
- "Eski sevgilimin beni rehbere kaydettiği isim: ____",
- "Evlilik programına çıksam ilk şartım: ____",
- "Kurtlar sofrasında ağır abinin bile korktuğu şey: ____",
- "Bu gecenin sonunda kesin olacak şey: ____"
+ "Beni en hızlı sinirlendiren şey: ____",
+ "Kimsenin bilmediği en tuhaf alışkanlığım: ____",
+ "İnsanlar beni ilk gördüğünde şunu sanıyor: ____",
+ "Beni gerçekten tanıyanlar ise şunu bilir: ____",
+ "Yalan söylediğimi şuradan anlarsınız: ____",
+ "Asla affetmeyeceğim şey: ____",
+ "Küsünce yaptığım ilk şey: ____",
+ "Aşık olunca dönüştüğüm kişi: ____",
+ "Bir ilişkide benim kırmızı çizgim: ____",
+ "Beni terk edecek kişi sebep olarak şunu söyler: ____",
+ "Kimse yokken evde yaptığım şey: ____",
+ "Haksız olduğumu anlayınca yaptığım şey: ____",
+ "Gizliden gizliye kıskandığım insan tipi: ____",
+ "En büyük takıntım: ____",
+ "Kendimle ilgili en çok övündüğüm şey: ____",
+ "Aslında hiç beceremediğim ama belli etmediğim şey: ____",
+ "Param bitince ilk vazgeçtiğim şey: ____",
+ "Param bitse de asla vazgeçmediğim şey: ____",
+ "Bir milyon kazansam bu gruba ilk yapacağım: ____",
+ "Sarhoş olunca içimden çıkan kişi: ____",
+ "Beni ağlatan en saçma şey: ____",
+ "Stresliyken elimde olmadan yaptığım: ____",
+ "Annem beni tek cümleyle anlatsa: ____",
+ "Eski sevgilim beni tek cümleyle anlatsa: ____",
+ "Patronum arkamdan şunu diyordur: ____",
+ "Bu gruptaki gerçek görevim: ____",
+ "Bu grupta olmasam sizde eksik kalacak şey: ____",
+ "Bir tartışmayı kazanmak için kullandığım taktik: ____",
+ "Özür dilemek yerine yaptığım şey: ____",
+ "En çok pişman olduğum mesaj: ____",
+ "Gece uykumu kaçıran düşünce: ____",
+ "On yıl sonra beni bulacağınız yer: ____",
+ "Çocukken olmak istediğim şey: ____",
+ "Çocukken yaptığım ve hâlâ itiraf etmediğim şey: ____",
+ "Biriyle arkadaş olamayacağımı şuradan anlarım: ____",
+ "Birine güvenmem için yapması gereken şey: ____",
+ "Telefonumu elinize alsanız ilk saklayacağım yer: ____",
+ "Bir günlüğüne görünmez olsam yapacağım ilk şey: ____",
+ "Bir günlüğüne karşı cins olsam ilk merak edeceğim şey: ____",
+ "Zombi istilasında benim rolüm: ____",
+ "Ben bir hayvan olsam: ____",
+ "Ben bir yemek olsam: ____",
+ "Ben bir ev eşyası olsam: ____",
+ "Ben bir trafik levhası olsam üzerinde yazan: ____",
+ "Kullanma kılavuzum olsa ilk uyarısı: ____",
+ "Prospektüsümdeki en ciddi yan etki: ____",
+ "Hayat mottom, ama dürüst olanı: ____",
+ "İlk buluşmada sakladığım gerçek: ____",
+ "Birinden hoşlandığımı belli etme şeklim: ____",
+ "Ghostlanınca yaptığım ilk şey: ____",
+ "Kimseye söyleyemediğim zevkim: ____",
+ "Herkesin sevdiği ama benim hiç anlamadığım şey: ____",
+ "İnsanlarla ilgili en önyargılı fikrim: ____",
+ "Beni ikna etmenin en kolay yolu: ____",
+ "Beni kaybetmenin en kesin yolu: ____",
+ "Rahatça yapabileceğim ama bahsetmediğim kötülük: ____",
+ "Vicdanımı hâlâ sızlatan küçük şey: ____",
+ "Hayatımda en son ertelediğim şey: ____",
+ "Değiştirmek isteyip değiştiremediğim huyum: ____",
+ "Bana en çok söylenen cümle: ____",
+ "En çok kullandığım bahane: ____",
+ "Cesaretim olsa yarın yapacağım şey: ____",
+ "Beni en çok korkutan ihtimal: ____",
+ "Bugüne kadar aldığım en aptalca karar: ____",
+ "İçimdeki sesin bana en sık dediği: ____",
+ "Ölmeden önce mutlaka birine söylemem gereken şey: ____"
 ];
 function pt(i,a){var s=(PS[i]||PS[0]).split('____');return esc(s[0])+(a===undefined?'<i class="gap"></i>':'<u>'+esc(a)+'</u>')+esc(s[1])}
 
@@ -411,7 +424,7 @@ function viewFor(p){
       if(g.ph==='end'){o.win=g.win;o.vs=g.in.filter(function(i){return g.role[i]});o.gain=g.gain}
     }else{
       o.tot=g.tot;
-      if(g.k==='t'){o.tg=g.tg;o.hd=g.hd;if(g.ph==='play'){o.dn=Object.keys(g.v).map(Number);o.my=g.v[p.id]}}
+      if(g.k==='t'){o.tg=g.tg;if(g.ph==='play'){o.dn=Object.keys(g.v).map(Number);o.my=g.v[p.id]}}
       if(g.k==='s'){o.ty=g.list[g.r-1];if(g.ph!=='end')o.pr=g.pr;if(g.ph==='play'){o.dn=Object.keys(g.v).map(Number);o.my=g.v[p.id]!==undefined}}
       if(g.k==='l'){o.q=g.qs[g.r-1];if(g.ph==='yaz'||g.ph==='oy'){o.dn=Object.keys(g.v).map(Number);o.my=g.v[p.id]}
         if(g.ph==='oy'){o.an=g.an.map(function(x){return x.t});o.own=0;g.an.forEach(function(x,j){if(x.i===p.id)o.own=j+1})}
@@ -539,8 +552,7 @@ function sClose(){
 /* Sayaç: hedef saniyeden sonra ilk dokunan kazanır, erken dokunan yanar */
 function tReady(g){
   var old=g.tg;do g.tg=(6+rnd(19))*500;while(g.tg===old); // 3,0 ile 12,0 arası, yarım saniye adımlarla
-  g.hd=rnd(10)<7?Math.round(g.tg*(.25+rnd(30)/100)):0;    // 0: sayaç hep görünür
-  g.v={};g.ph='ready';g.end=now()+6200;
+  g.v={};g.ph='ready';g.end=now()+5200;
 }
 function tClose(){
   var g=S.g,a=g.in.map(function(i){return{i:i,v:g.v[i]===undefined?null:g.v[i],p:0}});
@@ -807,7 +819,7 @@ function banner(k){
   if(k==='m')return'<div class="ban" style="background:#a31c45"><div style="position:absolute;left:50%;top:-30px;width:210px;height:210px;margin-left:-105px;border-radius:50%;background:#e8708f"></div>'+V.P.slice(0,5).map(function(p,i,a){return'<span class="po" style="position:absolute;bottom:-14px;width:'+(i===0?92:64)+'px;left:50%;margin-left:'+[-46,-106,42,-160,96][i]+'px;z-index:'+(5-i)+'">'+art('c'+(p[5]||0),'" style="position:static')+'</span>'}).join('')+art('crown','" style="left:50%;top:0;margin-left:-26px;width:52px;height:35px;z-index:7')+'</div>';
   if(k==='s')return'<div class="ban" style="background:#ffc52e">'+['i_kro','i_dok','i_haf','i_fark'].map(function(c,i){return art(c,'" style="width:62px;height:62px;top:'+(i%2?48:18)+'px;left:'+(5+i*24)+'%;transform:rotate('+[-10,8,-6,12][i]+'deg)')}).join('')+'</div>';
   if(k==='t')return'<div class="ban" style="background:#1a2fb0">'+art('dial','" style="left:7%;top:12px;width:108px;height:108px')+'<b style="position:absolute;right:7%;top:26px;font-size:60px;line-height:1;color:#d6ff3a;font-variant-numeric:tabular-nums">7,5</b><b style="position:absolute;right:7%;top:88px;font-size:18px">saniyede dokun</b></div>';
-  return'<div class="ban" style="background:#0b5563">'+[['6%',14,150],['44%',34,190]].map(function(b,i){return art('bub','" style="left:'+b[0]+';top:'+b[1]+'px;width:'+b[2]+'px;height:'+Math.round(b[2]*.62)+'px')}).join('')+'<b style="position:absolute;left:11%;top:38px;color:#0a3a44;font-size:20px">Aşk ____</b><b style="position:absolute;left:52%;top:66px;color:#d8432f;font-size:22px;transform:rotate(-3deg)">dürüm gibidir</b>'+art('pen','" style="right:3%;top:6px;width:54px;height:54px')+'</div>';
+  return'<div class="ban" style="background:#0b5563">'+[['6%',14,150],['44%',34,190]].map(function(b,i){return art('bub','" style="left:'+b[0]+';top:'+b[1]+'px;width:'+b[2]+'px;height:'+Math.round(b[2]*.62)+'px')}).join('')+'<b style="position:absolute;left:11%;top:38px;color:#0a3a44;font-size:20px">Ben ____</b><b style="position:absolute;left:52%;top:66px;color:#d8432f;font-size:22px;transform:rotate(-3deg)">hiç küsmem!</b>'+art('pen','" style="right:3%;top:6px;width:54px;height:54px')+'</div>';
 }
 function gameCard(k,bg,t,d,need,n,extra,bs){return'<div class="gc" style="background:'+bg+'">'+banner(k)+'<h3>'+t+'</h3><p>'+d+'</p>'+(extra||'')+btn('start',n<need?'En az '+need+' kişi gerekli':t+' başlat','big','data-v="'+k+'" style="'+(bs||'')+'"'+(n<need?' disabled':''))+'</div>'}
 function lobby(){
@@ -825,7 +837,7 @@ function lobby(){
   gameCard('v','#3a0d16','Vampir Köylü','Kartlar dağıtılır, biriniz vampir. Konuşun, mühürleyin, maskeyi düşürün.',U.nt?4:3,n,
    '<div class="sw"><div>Vampir sayısı'+(n<6?'<br><small>2 vampir için 6 kişi</small>':'')+'</div>'+btn('nv',U.nv===2&&n>=6?'2 vampir':'1 vampir','',n<6?'disabled':'')+'</div><div class="sw"><div>Gece avı<br><small>Vampir her gece birini eler</small></div>'+btn('nt',U.nt?'Açık':'Kapalı',U.nt?'on':'')+'</div>'+(bt?'<div class="sw"><div>Denemede rolün</div>'+btn('rl',['Rastgele','Vampir','Köylü'][U.rl],'')+'</div>':''),'background:#c1273a;color:#fff3e6')+
   gameCard('m','#c22a55','Kim Daha Muhtemel?','Herkese aynı soru gelir, herkes bir arkadaşını seçer. Çoğunluğu tutturan puan alır.',3,n,'<div class="sw"><div>Soru sayısı</div>'+btn('qn',U.qn+' soru','')+'</div>','background:#ffd84a;color:#3a0a1c')+
-  gameCard('l','#0e7080','Lafı Gediğine','Yarım cümleyi en komik sen tamamla. Cevaplar isimsiz oylanır, en çok oyu alan turu kazanır.',3,n,'<div class="sw"><div>Tur sayısı</div>'+btn('ln',U.ln+' tur','')+'</div>','background:#ff7b54;color:#2b0f08')+
+  gameCard('l','#0e7080','Lafı Gediğine','Yarım cümleyi kendine göre tamamla. Cevaplar isimsiz oylanır, kimin yazdığı sonra açılır.',3,n,'<div class="sw"><div>Tur sayısı</div>'+btn('ln',U.ln+' tur','')+'</div>','background:#ff7b54;color:#2b0f08')+
   gameCard('t','#2440e0','Sayaç','Rastgele bir hedef saniye çıkar. O an geldiğinde ilk dokunan kazanır, erken dokunan yanar.',2,n,'<div class="sw"><div>Tur sayısı</div>'+btn('tn',U.tn+' tur','')+'</div>','background:#d6ff3a;color:#0b1030')+
   gameCard('s','#2b1033','Şimşek','7 hızlı yarış: refleks, göz, hafıza, hesap. Süre kendi telefonunda ölçülür.',2,n,'','background:#ffc52e;color:#2b1033');
 }
@@ -909,34 +921,41 @@ function sim(g){
 
 /* ---------- Sayaç ---------- */
 function sn(ms,d){return(ms/1000).toFixed(d===undefined?2:d).replace('.',',')}
+// Yedi parçalı dijital rakamlar: SVG bir kez kurulur, yalnızca değişen rakam güncellenir
+var SEG=['1110111','0010010','1011101','1011011','0111010','1101011','1101111','1010010','1111111','1111011'];
+var SGP=['10,4 46,4 39,12 17,12','7,7 15,15 15,44 7,50 3,46 3,11','49,7 53,11 53,46 49,50 41,44 41,15','14,48 42,48 47,52 42,56 14,56 9,52','7,54 15,60 15,89 7,97 3,93 3,58','49,54 53,58 53,93 49,97 41,89 41,60','17,92 39,92 46,100 10,100'];
+function seg7(){return'<svg viewBox="0 0 56 104">'+SGP.map(function(x){return'<polygon points="'+x+'"/>'}).join('')+'</svg>'}
+function clock(small){return'<div class="lcd'+(small||'')+'">'+seg7()+seg7()+'<i></i>'+seg7()+seg7()+'</div>'}
+function setClock(box,ms){
+  var c=Math.min(9999,Math.floor(ms/10)),t=('000'+c).slice(-4),s=box.querySelectorAll('svg');
+  for(var i=0;i<4;i++)if(s[i]._n!==t.charAt(i)){s[i]._n=t.charAt(i);var q=s[i].childNodes,z=SEG[+t.charAt(i)];for(var k=0;k<7;k++)q[k].setAttribute('class',z.charAt(k)==='1'?'on':'')}
+}
 function dialRun(b,g,done){
-  var t=now(),id=mrun,tg=g.tg,hd=g.hd,sc=-1;
-  b.innerHTML='<div class="dsp"><span>0,0</span></div><button class="stop" data-i="1">DOKUN</button>';
-  var s=b.querySelector('span'),d=b.firstChild;
-  (function f(){if(id!==mrun)return;var x=now()-t,k=Math.floor(x/1000);
-    if(hd&&x>=hd){if(!d._h){d._h=1;d.className='dsp blind';s.textContent='?'}}
-    else{s.textContent=sn(x,1);if(k!==sc){sc=k;if(k)sfx('tick')}}
-    later(f,50)})();
-  var ok=1;taps(b,function(){if(!ok)return;ok=0;var x=now()-t;buzz(40);sfx(x<tg?'boom':'coin');done(x)});
+  var t=now(),id=mrun,tg=g.tg,sc=-1,w='<path d="M50 0C50 34 10 22 12 50S50 66 50 100"/>';
+  b.innerHTML='<div class="rig"><div class="dev">'+clock()+'</div><div class="jack"></div><svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none">'+w.replace('/>',' class="w1"/>')+w.replace('/>',' class="w2"/>')+w.replace('/>',' class="w3"/>')+'</svg><div class="jack dn"></div><button class="stop" data-i="1">DOKUN</button></div>';
+  var r=b.firstChild;r.style.height=Math.max(430,window.innerHeight-r.getBoundingClientRect().top-window.pageYOffset-30)+'px';
+  var box=b.querySelector('.lcd');
+  (function f(){if(id!==mrun)return;var x=now()-t,k=Math.floor(x/1000);setClock(box,x);if(k!==sc){sc=k;if(k)sfx('tick')}later(f,33)})();
+  var ok=1;taps(b,function(){if(!ok)return;ok=0;var x=now()-t;setClock(box,x);buzz(40);sfx(x<tg?'boom':'coin');done(x)});
 }
 function sayac(g){
   var inn=has(g.in,V.me),e=el(),h;
   if(g.ph==='end')return ending(g,champ(g));
-  var hed='<div class="hed"><small>Hedef</small><b>'+sn(g.tg,1)+'</b><small>saniye</small></div>';
+  var hed='<div class="hed"><small>Hedef</small><b>'+sn(g.tg)+'</b><small>saniye</small></div>';
   if(g.ph==='ready'){
     once('s'+Math.ceil(left()/1000),function(){if(left()<3200)sfx('tick')});
-    return top_('Sayaç, '+g.r+' / '+g.R)+'<div class="c"><div class="pop">'+hed+'</div><div class="box"><p><b>'+(g.hd?'Kör tur: sayaç '+sn(g.hd,1)+'. saniyede kaybolacak, içinden say.':'Açık tur: sayaç hep görünecek, refleksine güven.')+'</b></p><p>Hedeften sonra ilk dokunan kazanır. Erken dokunan yanar.</p></div><div class="t m" style="font-size:84px;line-height:1" id="tm"></div></div>'+hostEnd();
+    return top_('Sayaç, '+g.r+' / '+g.R)+'<div class="c"><div class="pop">'+hed+'</div><div class="box"><p>Hedeften sonra ilk dokunan kazanır. Erken dokunan yanar.</p></div><div class="t m" style="font-size:84px;line-height:1" id="tm"></div></div>'+hostEnd();
   }
   if(g.ph==='play'){
     var mine=g.my!==undefined&&g.my!==null?g.my:U.dk===V.key?U.dv:undefined;
-    if(inn&&mine===undefined)return'<div class="bar"><span>Sayaç, '+g.r+' / '+g.R+'</span><b class="tag">Hedef '+sn(g.tg,1)+'</b></div><div id="mg"></div>';
+    if(inn&&mine===undefined)return'<div class="bar"><span>Sayaç, '+g.r+' / '+g.R+'</span><b class="tag">Hedef '+sn(g.tg)+'</b></div><div id="mg"></div>';
     return top_('Sayaç, '+g.r+' / '+g.R)+'<div class="c">'+hed+(inn?'<div class="my '+(mine<g.tg?'bad':'ok')+' pop"><div class="num">'+sn(mine)+'</div><b>'+(mine<g.tg?'Erken dokundun, yandın!':'Hedeften '+sn(mine-g.tg)+' sn sonra')+'</b></div>':wait('Bu oyunu izliyorsun.'))+'</div>'+prog(g,g.in,'dokundu');
   }
   h=top_('Sayaç, '+g.r+' / '+g.R,timer());
   if(e<1500){once('a',function(){sfx('heart')});return h+'<div class="c">'+hed+'<h2 class="mm beatx">İlk kim dokundu?</h2></div>'}
   var w=g.res[0]&&g.res[0].v!==null&&g.res[0].v>=g.tg?g.res[0]:null;
   once('w',function(){sfx(w?'win':'boom')});
-  return h+(w?'<div class="c pop">'+art('crown','crown',64)+'<br>'+po(w.i,120)+'<h1>'+nm(w.i)+'</h1><p>'+sn(g.tg,1)+' hedefinden yalnızca <b>'+sn(w.v-g.tg)+' sn</b> sonra</p></div>':'<div class="c">'+hed+'<h1 class="m">Herkes yandı!</h1><p>Kimse hedefi bekleyemedi, puan yok.</p></div>')+
+  return h+(w?'<div class="c pop">'+art('crown','crown',64)+'<br>'+po(w.i,120)+'<h1>'+nm(w.i)+'</h1><p>'+sn(g.tg)+' hedefinden yalnızca <b>'+sn(w.v-g.tg)+' sn</b> sonra</p></div>':'<div class="c">'+hed+'<h1 class="m">Herkes yandı!</h1><p>Kimse hedefi bekleyemedi, puan yok.</p></div>')+
     '<div class="m">'+g.res.filter(function(x){return has(g.in,x.i)}).map(function(x){var bad=x.v!==null&&x.v<g.tg;return'<div class="tr'+(bad||x.v===null?' no':'')+(w&&x.i===w.i?' top':'')+'">'+po(x.i)+'<div class="n"><b>'+nm(x.i)+'</b><small>'+(x.v===null?'Dokunmadı':bad?sn(g.tg-x.v)+' sn erken, yandı':sn(x.v-g.tg)+' sn sonra')+'</small></div><div class="tv">'+(x.v===null?'–':sn(x.v))+'</div><div class="tp">+'+x.p+'<small>'+g.tot[x.i]+' puan</small></div></div>'}).join('')+'</div>';
 }
 
@@ -946,12 +965,12 @@ function laf(g){
   if(g.ph==='end')return ending(g,champ(g)+'<h3 class="mm">Gecenin lafları</h3>'+g.hall.map(function(x){return'<div class="an"><p>'+pt(x[0],x[2])+'</p><div class="by">'+po(x[1])+'<b>'+nm(x[1])+'</b></div></div>'}).join(''));
   if(g.ph==='yaz'){
     h=top_('Lafı Gediğine',timer())+q;
-    if(inn&&!g.my&&!acts.length)h+='<label for="tx">Boşluğa ne yazıyorsun?</label><textarea id="tx" rows="2" maxlength="90" autocomplete="off" placeholder="Kısa ve komik olsun"></textarea>'+btn('wr','Gönder');
+    if(inn&&!g.my&&!acts.length)h+='<label for="tx">Boşluğa ne yazıyorsun?</label><textarea id="tx" rows="2" maxlength="90" autocomplete="off" placeholder="Cevabını yaz"></textarea>'+btn('wr','Gönder');
     else h+=inn?(g.my?'<div class="an"><small>Senin cevabın</small><p>'+esc(g.my)+'</p></div>'+wait('Diğerleri hâlâ kafa patlatıyor.'):wait('Gönderiliyor…')):wait('Bu oyunu izliyorsun.');
     return h+'<div id="rd"></div>'+(H?btn('close',U.sure==='close'?'Yazmayanlar beklenmesin mi?':'Oylamaya geç','alt')+hostEnd():'');
   }
   if(g.ph==='oy'){
-    h=top_('En iyi laf hangisi?',timer())+q;
+    h=top_('En iyi cevap hangisi?',timer())+q;
     var open=inn&&!g.my&&!acts.length;
     h+='<div class="bal">'+g.an.map(function(t,j){var n=j+1,s=open?U.sel===n:g.my===n;return'<button class="pk ans'+(s?' on':'')+'" aria-pressed="'+s+'" data-a="sel" data-v="'+n+'"'+(!open||g.own===n?' disabled':'')+'><span class="nm">'+esc(t)+(g.own===n?'<small>Senin cevabın</small>':'')+'</span><span class="ck">'+(s?'✓':'')+'</span></button>'}).join('')+'</div>';
     if(open)h+='<div class="dock">'+btn('pick',U.sel?'Oyum buna':'Önce bir cevap seç','big',U.sel?'':'disabled')+'</div>';
